@@ -16,8 +16,8 @@ traces read like the reference manual rather than like a hex dump.
 [clk=000000375 pc=0x080001e8] DEBUG SysTick enabled: reload=4096 tickint=True -> ~4097 cycles/tick
 ```
 
-This is a Python reimplementation of the ideas in
-[nviennot/stm32-emulator](https://github.com/nviennot/stm32-emulator) (Rust). See
+Derived from [nviennot/stm32-emulator](https://github.com/nviennot/stm32-emulator)
+(Rust) and rewritten in Python. See
 [Differences from the Rust reference](#differences-from-the-rust-reference).
 
 ## Quick start
@@ -1235,6 +1235,12 @@ real failures.
 
 ## License
 
-GPL-3.0-or-later (see [COPYING](COPYING)); the Rust project this derives from,
-[nviennot/stm32-emulator](https://github.com/nviennot/stm32-emulator), has the same licence.
-`svd/` is the exception: ST's files under ST's own licence, see [svd/README.md](svd/README.md).
+Copyright (c) 2026 OpenKey contributors. GPL-3.0-or-later, see [COPYING](COPYING).
+
+Derived from [nviennot/stm32-emulator](https://github.com/nviennot/stm32-emulator), copyright its authors, GPL-3.0-or-later.
+
+Under other licences:
+
+* `svd/`: ST's files under ST's own licence, see [svd/README.md](svd/README.md).
+* The test images `tests/boards/*/*.bin` and `*.elf`, except `demo.bin`, contain parts of the C library newlib and its libgloss:
+  [COPYING.NEWLIB](tests/boards/COPYING.NEWLIB), [COPYING.LIBGLOSS](tests/boards/COPYING.LIBGLOSS).
