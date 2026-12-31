@@ -1,0 +1,1853 @@
+> format ok
+ok
+> help
+[2829 bytes, crc 5120A84D]
+> HELP
+error unknown command, try help
+> help me
+error too many words
+> 
+>  
+error empty
+> 	
+error empty
+>   	 
+error empty
+> nonsense
+error unknown command, try help
+> nonsense a b c d e f g
+error unknown command, try help
+> inf
+error unknown command, try help
+> infox
+error unknown command, try help
+> info
+version 0.1.0
+built 2026-12-23 04:26 UTC
+board OpenKey-F401-v1
+chip 10016433 serial 000000000000000000000000
+reset power-on
+layout yes
+assets missing
+drive 6104 KB free
+state none attempts 0
+battery usb
+uptime 21 s
+screen on
+ok
+>   info  
+version 0.1.0
+built 2026-12-23 04:26 UTC
+board OpenKey-F401-v1
+chip 10016433 serial 000000000000000000000000
+reset power-on
+layout yes
+assets missing
+drive 6104 KB free
+state none attempts 0
+battery usb
+uptime 21 s
+screen on
+ok
+> 	info	
+version 0.1.0
+built 2026-12-23 04:26 UTC
+board OpenKey-F401-v1
+chip 10016433 serial 000000000000000000000000
+reset power-on
+layout yes
+assets missing
+drive 6104 KB free
+state none attempts 0
+battery usb
+uptime 21 s
+screen on
+ok
+> info x
+error too many words
+> mem
+heap 1 now, 2 peak, 3 size
+stack 100 now, 200 worst
+ok
+> mem x
+error too many words
+> pages
+home home
+setup setup
+update update
+format format
+about about
+power power
+test test
+simulate simulate
+ok
+> pages x
+error too many words
+> open
+error unknown page
+> open about
+ok
+> open nowhere
+error unknown page
+> open about x
+error too many words
+> open  about
+ok
+> page
+about
+ok
+> page x
+error too many words
+> texts
+  OPENKEY
+* Drive
+ok
+> texts x
+error too many words
+> clone
+guide off
+ok
+> clone x
+error too many words
+> open home
+ok
+> key
+error which key
+> key OK
+ok
+> key FOO
+error unknown key
+> key OK 0
+error bad time
+> key OK -1
+error bad time
+> key OK 1x
+error bad time
+> key OK 99999999999999
+error bad time
+> key OK 1 2
+error too many words
+> key ok 50
+ok
+> key BACK
+ok
+> key	BACK	20
+ok
+> shot
+[206100 bytes, crc C8141816]
+[after 14 rounds]
+> shot x
+error too many words
+> update
+present 0.1.0
+idle
+state none
+ok
+> update ok
+error no update
+> update cancel
+ok
+> update please
+error update ok or update cancel
+> update ok now
+error too many words
+> setup
+error needs ok: it erases
+> setup ok
+error already set up
+> setup yes
+error needs ok: it erases
+> setup ok ok
+error too many words
+> format
+error needs ok: it erases
+> format yes
+error needs ok: it erases
+> format ok ok
+error too many words
+> set
+brightness 100
+dim 30
+off 120
+sound all
+battery lipo
+password off
+keymem on
+mlock none
+ok
+> set brightness
+error which value
+> set brightness 10
+ok
+> set brightness 9
+error bad value
+> set brightness 101
+error bad value
+> set brightness 0x20
+error bad value
+> set dim 0
+ok
+> set dim 45
+error bad value
+> set dim -1
+error bad value
+> set off 600
+ok
+> set off 30
+error bad value
+> set off 2m
+error bad value
+> set battery aa
+ok
+> set battery nimh
+error bad value
+> set battery lipo
+ok
+> set volume 3
+error unknown setting
+> set dim 15 30
+error too many words
+> set password own
+error bad value
+> set password 1
+error bad value
+> set own 1234567
+error bad value
+> set own 1234567g
+error bad value
+> set keymem on
+ok
+> set mlock none
+ok
+> set
+brightness 10
+dim 0
+off 600
+sound all
+battery lipo
+password off
+keymem on
+mlock none
+ok
+> set brightness 100
+ok
+> set dim 30
+ok
+> set off 120
+ok
+> set battery lipo
+ok
+> sound
+none 0
+ok
+> sound key
+ok
+> sound good
+ok
+> sound bad
+ok
+> sound ask
+ok
+> sound none
+error key, good, bad or ask
+> sound key x
+error too many words
+> detect
+ok
+> detect x
+error detect [everywhere|back|front|lf]
+> detect back
+ok
+> detect front
+ok
+> detect lf
+ok
+> detect everywhere
+ok
+> detect back x
+error detect [everywhere|back|front|lf]
+> found
+state looking
+pass none
+ok
+> found x
+error too many words
+> read
+ok
+> read stop
+ok
+> read x
+error read [everywhere|back|front|lf|number|stop]
+> read 0
+error read [everywhere|back|front|lf|number|stop]
+> read 1
+error no such card
+> read 99
+error read [everywhere|back|front|lf|number|stop]
+> read back ok
+ok
+> read back x ok
+error too many words
+> read stop
+ok
+> card
+state none
+file none
+ok
+> card keys
+error no Mifare Classic card
+> card data
+error no Mifare Classic card
+> card x
+error card, card keys or card data
+> card keys x
+error too many words
+> edit
+error no card in memory
+> edit x
+error no card in memory
+> edit new
+error edit new 1k, 4k, em4100, hid, fdxb, sid, gid or nsc
+> edit new 1k
+ok
+> edit new 9k
+error edit new 1k, 4k, em4100, hid, fdxb, sid, gid or nsc
+> edit page 1 00000000
+error this card has no pages
+> edit uid 0102
+error the UID keeps its length
+> edit uid 010
+error bad value
+> edit uid 01020304
+ok
+> edit uid zz020304
+error bad value
+> edit uid 0102030405060708090A0B
+error bad value
+> edit block 1 00112233445566778899AABBCCDDEEFF
+ok
+> edit block 1 00112233445566778899aabbccddeeff
+ok
+> edit block 1 00112233
+error bad value
+> edit block 0 00112233445566778899AABBCCDDEEFF
+error the check byte does not fit the UID
+> edit block 300 00
+error bad value
+> edit key 1 a A0A1A2A3A4A5
+ok
+> edit key 1 B a0a1a2a3a4a5
+error bad value
+> edit key 1 c A0A1A2A3A4A5
+error bad value
+> edit key 40 a A0A1A2A3A4A5
+error bad value
+> edit key 1 b A0A1A2A3A4
+error bad value
+> edit access 1 0 0 0 1
+ok
+> edit access 1 0 0 0 9
+error bad value
+> edit access 0 1 1 1 1
+ok
+> edit id 0102030405
+error not an EM4100 tag
+> edit periods 32
+error not an EM4100 tag
+> edit hid 2004060E
+error bad value
+> edit facility 3
+error not a HID card
+> edit number 4
+error not an FDX-B tag
+> edit animal yes
+error not an FDX-B tag
+> edit length 4
+error not a SID or GID card
+> edit data 0102
+error not a SID or GID card
+> edit as id
+error no SID or GID content
+> edit country 999
+error not an FDX-B tag
+> card
+state done
+type Mifare Classic 1K
+uid 01020304
+atqa 0400
+sak 08
+sectors 16 of 16 read
+keys 16 of 32 found
+key B readable 16
+changed yes
+file none
+ok
+> edit new em4100
+error the card in memory is not saved: add ok
+> edit new em4100 ok
+ok
+> edit id 0102030405
+ok
+> edit id 01020304
+error bad value
+> edit id 010203040
+error bad value
+> edit id 01020304zz
+error bad value
+> edit periods 32
+ok
+> edit periods 65
+error bad value
+> edit periods x
+error bad value
+> edit uid 0102
+error this card has none
+> card
+state done
+type EM4100
+id 0102030405
+decimal 0033752069
+number 003,01029
+answers none
+made_for 125
+periods 32
+changed yes
+file none
+ok
+> edit new hid ok
+ok
+> edit hid 2004060E
+error bad value
+> edit hid 2004060e00
+error bad value
+> edit hid 2004060
+error bad value
+> edit hid 2004060g
+error bad value
+> edit facility 12
+ok
+> edit facility 256
+error bad value
+> edit number 1234
+ok
+> edit number 65536
+error bad value
+> card
+state done
+type HID
+bits 020041809A4
+facility 12
+number 1234
+changed yes
+file none
+ok
+> edit new fdxb ok
+ok
+> edit country 999
+ok
+> edit country 1000
+error bad value
+> edit number 123456789012
+ok
+> edit number 1234567890123
+error bad value
+> edit number 12a
+error bad value
+> edit animal yes
+ok
+> edit animal maybe
+error bad value
+> card
+state done
+type FDX-B
+country 999
+number 123456789012
+animal yes
+changed yes
+file none
+ok
+> edit new sid ok
+ok
+> edit length 4
+ok
+> edit length 99
+error bad value
+> edit data 0102030405
+error 4 to 28 bytes, in fours
+> edit data 010
+error bad value
+> edit data
+error edit new, uid, block, page, key, access, id, periods, hid, facility, country, number, animal, length, data or as id
+> card
+state done
+type SID
+periods 64
+data 01234567
+changed yes
+file none
+ok
+> edit new gid ok
+ok
+> edit new nsc ok
+ok
+> card
+state done
+type NSC
+id 0000000000
+decimal3 00000000
+decimal4 0000000000
+changed yes
+file none
+ok
+> edit new 4k ok
+ok
+> edit uid 04112233
+ok
+> edit block 4 00112233445566778899AABBCCDDEEFF
+ok
+> edit key 39 b FFFFFFFFFFFF
+ok
+> edit access 39 0 0 0 1
+ok
+> edit access 39 0 0 0 7
+error the access bits could never be changed again: add ok
+> edit access 39 0 0 0 7 ok
+ok
+> card
+state done
+type Mifare Classic 4K
+uid 04112233
+atqa 0200
+sak 18
+sectors 40 of 40 read
+keys 41 of 80 found
+key B readable 39
+changed yes
+file none
+ok
+> card keys
+0 FFFFFFFFFFFF - FF0780
+1 FFFFFFFFFFFF - FF0780
+2 FFFFFFFFFFFF - FF0780
+3 FFFFFFFFFFFF - FF0780
+4 FFFFFFFFFFFF - FF0780
+5 FFFFFFFFFFFF - FF0780
+6 FFFFFFFFFFFF - FF0780
+7 FFFFFFFFFFFF - FF0780
+8 FFFFFFFFFFFF - FF0780
+9 FFFFFFFFFFFF - FF0780
+10 FFFFFFFFFFFF - FF0780
+11 FFFFFFFFFFFF - FF0780
+12 FFFFFFFFFFFF - FF0780
+13 FFFFFFFFFFFF - FF0780
+14 FFFFFFFFFFFF - FF0780
+15 FFFFFFFFFFFF - FF0780
+16 FFFFFFFFFFFF - FF0780
+17 FFFFFFFFFFFF - FF0780
+18 FFFFFFFFFFFF - FF0780
+19 FFFFFFFFFFFF - FF0780
+20 FFFFFFFFFFFF - FF0780
+21 FFFFFFFFFFFF - FF0780
+22 FFFFFFFFFFFF - FF0780
+23 FFFFFFFFFFFF - FF0780
+24 FFFFFFFFFFFF - FF0780
+25 FFFFFFFFFFFF - FF0780
+26 FFFFFFFFFFFF - FF0780
+27 FFFFFFFFFFFF - FF0780
+28 FFFFFFFFFFFF - FF0780
+29 FFFFFFFFFFFF - FF0780
+30 FFFFFFFFFFFF - FF0780
+31 FFFFFFFFFFFF - FF0780
+32 FFFFFFFFFFFF - FF0780
+33 FFFFFFFFFFFF - FF0780
+34 FFFFFFFFFFFF - FF0780
+35 FFFFFFFFFFFF - FF0780
+36 FFFFFFFFFFFF - FF0780
+37 FFFFFFFFFFFF - FF0780
+38 FFFFFFFFFFFF - FF0780
+39 FFFFFFFFFFFF FFFFFFFFFFFF 778788
+ok
+[after 5 rounds]
+> card data
+[13462 bytes, crc 719CF733]
+[after 32 rounds]
+> edit new 1k ok
+ok
+> edit new 1k ok extra
+error edit new 1k, 4k, em4100, hid, fdxb, sid, gid or nsc
+> edit block 0 00112233445566778899AABBCCDDEEFF ok
+error the check byte does not fit the UID
+> save
+1K 01020304.nfc
+ok
+[after 37 rounds]
+> save x
+x.nfc
+ok
+[after 37 rounds]
+> save replace
+x.nfc
+ok
+[after 36 rounds]
+> cards
+1 1K 01020304.nfc 1K
+2 x.nfc 1K
+ok
+[after 2 rounds]
+> cards x
+error too many words
+> load
+error which file
+> load x
+error no such file
+> load x ok
+error no such file
+> load  x  ok  
+error no such file
+> rename
+error rename <file> <name>
+> rename a
+error rename <file> <name>
+> rename a.nfc b
+error no such file
+[after 2 rounds]
+> rename A.NFC  b c
+error no such file
+[after 2 rounds]
+> delete
+error needs ok: it deletes
+> delete x
+error needs ok: it deletes
+> delete x ok
+error no such file
+> save  my card  
+my card.nfc
+ok
+[after 37 rounds]
+> cards
+1 1K 01020304.nfc 1K
+2 my card.nfc 1K
+3 x.nfc 1K
+ok
+[after 2 rounds]
+> load 1
+error no such file
+> load my card.nfc ok
+ok
+[after 11 rounds]
+> rename my card.nfc other
+ok
+[after 4 rounds]
+> cards
+1 1K 01020304.nfc 1K
+2 other.nfc 1K
+3 x.nfc 1K
+ok
+[after 2 rounds]
+> delete other.nfc ok
+ok
+[after 6 rounds]
+> cards
+1 1K 01020304.nfc 1K
+2 x.nfc 1K
+ok
+[after 2 rounds]
+> readers
+reader 1 version A1 A1 A1 fifo ok card mode no
+reader 2 version A1 A1 A1 fifo ok
+ok
+[after 16 rounds]
+> readers x
+error too many words
+> lf
+edges 0 lost 0
+ok
+[after 1079 rounds]
+> lf x
+error lf read <page> <block> [raw]: page 0 block 0 to 7, page 1 block 1 or 2
+> lf em
+error lf em 125|175|250|300|375|500
+> lf em 125
+khz 125
+id none
+frames 0
+misfit 0
+high none
+low none
+level 0
+ok
+[after 1085 rounds]
+> lf em 126
+error lf em 125|175|250|300|375|500
+> lf em 0
+error lf em 125|175|250|300|375|500
+> lf em 125 x
+error lf em 125|175|250|300|375|500
+> lf hid
+pb3 high
+bits none
+frames 0
+bad pairs 0
+short none
+long none
+ok
+[after 1085 rounds]
+> lf hid low
+pb3 low
+bits none
+frames 0
+bad pairs 0
+short none
+long none
+ok
+[after 1084 rounds]
+> lf hid high
+error lf hid [low]
+> lf hid low x
+error lf hid [low]
+> lf fdxb
+number none
+frames 0
+crc errors 0
+short none
+long none
+ok
+[after 1085 rounds]
+> lf fdxb x
+error lf fdxb
+> lf read
+error lf read <page> <block> [raw]: page 0 block 0 to 7, page 1 block 1 or 2
+> lf read 0 0
+no answer
+ok
+[after 183 rounds]
+> lf read 0 7
+no answer
+ok
+[after 184 rounds]
+> lf read 0 8
+error lf read <page> <block> [raw]: page 0 block 0 to 7, page 1 block 1 or 2
+> lf read 1 1
+no answer
+ok
+[after 183 rounds]
+> lf read 1 3
+error lf read <page> <block> [raw]: page 0 block 0 to 7, page 1 block 1 or 2
+> lf read 2 1
+error lf read <page> <block> [raw]: page 0 block 0 to 7, page 1 block 1 or 2
+> lf read 0 1 raw
+no answer
+read: no edge
+ok
+[after 184 rounds]
+> lf read 0 1 raw x
+error lf read <page> <block> [raw]: page 0 block 0 to 7, page 1 block 1 or 2
+> lf read 0 1 x
+error lf read <page> <block> [raw]: page 0 block 0 to 7, page 1 block 1 or 2
+> lf em4305
+error lf em4305 info [40|55] [raw]
+> lf em4305 info
+no answer, start gap 440 us
+ok
+[after 531 rounds]
+> lf em4305 info 40
+no answer, start gap 320 us
+ok
+[after 528 rounds]
+> lf em4305 info 55 raw
+no answer, start gap 440 us
+Manchester 64: 0 bits in a row, no preamble
+Manchester 32: 0 bits in a row, no preamble
+biphase 64: 0 bits in a row, no preamble
+biphase 32: 0 bits in a row, no preamble
+ok
+[after 534 rounds]
+> lf em4305 info raw
+no answer, start gap 440 us
+Manchester 64: 0 bits in a row, no preamble
+Manchester 32: 0 bits in a row, no preamble
+biphase 64: 0 bits in a row, no preamble
+biphase 32: 0 bits in a row, no preamble
+ok
+[after 527 rounds]
+> lf em4305 info 41
+error lf em4305 info [40|55] [raw]
+> lf em4305 info 40 raw x
+error lf em4305 info [40|55] [raw]
+> lf em4305 x
+error lf em4305 info [40|55] [raw]
+> lf hts
+pb3 low, pb4 low, break 8, wait 400, repeat 5, cold
+uid request 1: no answer
+uid request 2: no answer
+uid request 3: no answer
+uid request 4: no answer
+uid request 5: no answer
+ok
+[after 123 rounds]
+> lf hts x
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts page 1
+pb3 low, pb4 low, break 8, wait 400, repeat 5, cold
+uid request 1: no answer
+uid request 2: no answer
+uid request 3: no answer
+uid request 4: no answer
+uid request 5: no answer
+ok
+[after 138 rounds]
+> lf hts page 1-3
+pb3 low, pb4 low, break 8, wait 400, repeat 5, cold
+uid request 1: no answer
+uid request 2: no answer
+uid request 3: no answer
+uid request 4: no answer
+uid request 5: no answer
+ok
+[after 138 rounds]
+> lf hts page 3-1
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts login page 2
+pb3 low, pb4 low, break 8, wait 400, repeat 5, cold
+uid request 1: no answer
+uid request 2: no answer
+uid request 3: no answer
+uid request 4: no answer
+uid request 5: no answer
+ok
+[after 138 rounds]
+> lf hts login
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts high load warm
+pb3 high, pb4 high, break 8, wait 400, repeat 5, warm
+uid request 1: no answer
+uid request 2: no answer
+uid request 3: no answer
+uid request 4: no answer
+uid request 5: no answer
+ok
+[after 241 rounds]
+> lf hts wait 5
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts wait
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts break 3
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts repeat 0
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts repeat 2
+pb3 low, pb4 low, break 8, wait 400, repeat 2, cold
+uid request 1: no answer
+uid request 2: no answer
+ok
+[after 67 rounds]
+> lf hts khz 125
+pb3 low, pb4 low, break 8, wait 400, repeat 5, cold
+uid request 1: no answer
+uid request 2: no answer
+uid request 3: no answer
+uid request 4: no answer
+uid request 5: no answer
+ok
+[after 141 rounds]
+> lf hts khz 500
+pb3 low, pb4 low, 500 kHz, break 8, wait 450, repeat 8, cold
+uid request 1: no answer
+uid request 2: no answer
+uid request 3: no answer
+uid request 4: no answer
+uid request 5: no answer
+uid request 6: no answer
+uid request 7: no answer
+uid request 8: no answer
+ok
+[after 71 rounds]
+> lf hts khz 126
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts none
+pb3 low, pb4 low, cold, none
+carrier: no edge
+ok
+[after 54 rounds]
+> lf hts none page 1
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts page 1 page 2
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf hts a b c d e f g h i j k l m n o p q r
+error lf hts [[login] page <n>|<a>-<b>] [high] [load] [warm] [wait <n>] [break <n>] [repeat <n>] [khz <n>] [none]
+> lf	hts
+pb3 low, pb4 low, break 8, wait 400, repeat 5, cold
+uid request 1: no answer
+uid request 2: no answer
+uid request 3: no answer
+uid request 4: no answer
+uid request 5: no answer
+ok
+[after 142 rounds]
+> lfhts
+error unknown command, try help
+> lf  hts  none
+pb3 low, pb4 low, cold, none
+carrier: no edge
+ok
+[after 57 rounds]
+> nsc
+error nsc raw|listen [off ms, at most 3500]
+> nsc x
+error nsc raw|listen [off ms, at most 3500]
+> nsc raw
+iso looks 5, none 5, collision 0
+iso none
+tries 100 with a frame 0, edges 0
+id none
+bits 0 
+ok
+[after 653 rounds]
+> nsc listen
+tries 100 with a frame 0, edges 0
+id none
+bits 0 
+ok
+[after 428 rounds]
+> nsc raw 200
+iso looks 5, none 5, collision 0
+iso none
+tries 100 with a frame 0, edges 0
+id none
+bits 0 
+ok
+[after 752 rounds]
+> nsc raw 3500
+measuring
+measuring
+iso looks 5, none 5, collision 0
+iso none
+tries 100 with a frame 0, edges 0
+id none
+bits 0 
+ok
+[after 4051 rounds]
+> nsc raw 3501
+error nsc raw|listen [off ms, at most 3500]
+> nsc raw x
+error nsc raw|listen [off ms, at most 3500]
+> nsc listen 0
+tries 100 with a frame 0, edges 0
+id none
+bits 0 
+ok
+[after 329 rounds]
+> nsc raw 1 2
+error too many words
+> nt
+error nt magic
+> nt magic
+error No blank found.
+[after 89 rounds]
+> nt x
+error nt magic
+> nt magic x
+error too many words
+> test
+cpu: -
+flash: -
+back: -
+front: -
+carrier: -
+u8: -
+wifi: -
+battery: -
+usb: -
+keys: -
+screen: -
+sound: -
+card back: -
+card front: -
+tag: -
+ok
+> test report
+ok
+> test x
+error unknown test
+> test x y
+error unknown test
+> test a b c
+error too many words
+> freq
+idle
+lf none
+hf none
+u8 unknown
+ok
+> freq x
+error freq [start|stop]
+> freq start
+error busy
+> freq
+idle
+lf none
+hf none
+u8 unknown
+ok
+> freq stop
+ok
+> freq  stop  
+error freq [start|stop]
+> freq start x
+error freq [start|stop]
+> write
+state idle
+ok
+> write x
+error write, write look [khz <n>], write as id82|t55, write go <uid>, write uid <uid|no>, write seal <uid> ok or write stop
+> write look
+ok
+> write
+state looking
+  Hold the blank to the unit.
+ok
+> write stop
+ok
+> write look khz 125
+error only for an EM4100 card
+> write look khz 99999
+error not a carrier: 125, 175, 250, 300, 375 or 500
+> write look khz
+error write, write look [khz <n>], write as id82|t55, write go <uid>, write uid <uid|no>, write seal <uid> ok or write stop
+> write look x
+error write, write look [khz <n>], write as id82|t55, write go <uid>, write uid <uid|no>, write seal <uid> ok or write stop
+> write as id82
+error no such choice for this blank
+> write as t55
+error no such choice for this blank
+> write as x
+error write, write look [khz <n>], write as id82|t55, write go <uid>, write uid <uid|no>, write seal <uid> ok or write stop
+> write go
+error write, write look [khz <n>], write as id82|t55, write go <uid>, write uid <uid|no>, write seal <uid> ok or write stop
+> write go 01020304
+error write look first
+> write uid no
+error no question open
+> write uid 01020304
+error no question open
+> write seal
+error write, write look [khz <n>], write as id82|t55, write go <uid>, write uid <uid|no>, write seal <uid> ok or write stop
+> write seal 0102
+error write seal <uid> ok: it cannot be undone
+> write seal 0102 ok
+error no blank to seal: write a complete copy first
+> write stop x
+error write, write look [khz <n>], write as id82|t55, write go <uid>, write uid <uid|no>, write seal <uid> ok or write stop
+> write a b c d
+error too many words
+> write a b c d e
+error too many words
+> write 012345678901234567890123456789012345678901234567890123456789
+error too many words
+> write stop
+ok
+> phone
+page home
+card can be copied
+ok
+> phone start
+ok
+> phone card
+ok
+> phone add
+error busy
+> write stop
+ok
+> phone add
+ok
+> phone write
+ok
+> phone x
+error phone, phone start, phone card, phone add or phone write
+> phonex
+error unknown command, try help
+> open home
+ok
+> erase
+state idle
+ok
+> erase x
+error erase, erase look, erase show hf|lf, erase go <uid> or erase stop
+> erase look
+ok
+> erase
+state looking
+  Hold the card to the unit.
+ok
+> erase show hf
+error no two chips to choose from
+> erase show lf
+error no two chips to choose from
+> erase show x
+error erase, erase look, erase show hf|lf, erase go <uid> or erase stop
+> erase go
+error erase, erase look, erase show hf|lf, erase go <uid> or erase stop
+> erase go 01020304
+error erase look first
+> erase stop
+ok
+> erase stop x
+error erase, erase look, erase show hf|lf, erase go <uid> or erase stop
+> erase a b c
+error too many words
+> erase a b c d
+error too many words
+> erase 012345678901234567890123456789012345678901234567890123456789
+error too many words
+> erase stop
+ok
+> mf
+error mf magic
+> mf x
+error mf magic
+> mf magic
+  No blank found.
+ok
+[after 25 rounds]
+> mf magic x
+error too many words
+> mf block
+error mf block read|write <b|f> <block> <a|b> <key> [<32 hex> [force] ok]
+> mf block read
+error mf block read|write <b|f> <block> <a|b> <key> [<32 hex> [force] ok]
+> mf block read b 4 a FFFFFFFFFFFF
+error no card
+[after 14 rounds]
+> mf block read f 4 b ffffffffffff
+error no card
+[after 15 rounds]
+> mf block read b 4 c FFFFFFFFFFFF
+error mf block read|write <b|f> <block> <a|b> <key> [<32 hex> [force] ok]
+> mf block read b 256 a FFFFFFFFFFFF
+error mf block read|write <b|f> <block> <a|b> <key> [<32 hex> [force] ok]
+> mf block read b 4 a FFFFFFFFFFF
+error mf block read|write <b|f> <block> <a|b> <key> [<32 hex> [force] ok]
+> mf block read b 4 a FFFFFFFFFFFFF
+error mf block read|write <b|f> <block> <a|b> <key> [<32 hex> [force] ok]
+> mf block read b 4 a FFFFFFFFFFFG
+error mf block read|write <b|f> <block> <a|b> <key> [<32 hex> [force] ok]
+> mf block read b 4 a FFFFFFFFFFFF x
+error mf block read|write <b|f> <block> <a|b> <key> [<32 hex> [force] ok]
+> mf block write b 4 a FFFFFFFFFFFF 00112233445566778899AABBCCDDEEFF
+error mf block write: writes to the card: add ok
+> mf block write b 4 a FFFFFFFFFFFF 00112233445566778899AABBCCDDEEFF ok
+error no card
+[after 15 rounds]
+> mf block write b 3 a FFFFFFFFFFFF 00112233445566778899AABBCCDDEEFF ok
+error block 0 and trailers need force
+> mf block write b 0 a FFFFFFFFFFFF 00112233445566778899AABBCCDDEEFF force
+error mf block write: writes to the card: add ok
+> mf block write b 4 a FFFFFFFFFFFF 00112233 ok
+error mf block read|write <b|f> <block> <a|b> <key> [<32 hex> [force] ok]
+> mf gen1a
+error mf gen1a read <b|f> <block>
+> mf gen1a read b 0
+error no answer to the Gen1a wake-up
+[after 16 rounds]
+> mf gen1a read x 0
+error mf gen1a read <b|f> <block>
+> mf gen1a read b 0 x
+error mf gen1a read <b|f> <block>
+> mf gen1a read b 256
+error mf gen1a read <b|f> <block>
+> mf  block  read b 4 a FFFFFFFFFFFF
+error no card
+[after 15 rounds]
+> hf
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf x
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf raw
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf raw b
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf raw b 26
+error no card
+[after 14 rounds]
+> hf raw b 2
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf raw b 26 bits=7
+error no card
+[after 15 rounds]
+> hf raw b 26 bits=9
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf raw b 26 bits=0
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf raw b 3000 crc
+error no card
+[after 15 rounds]
+> hf raw f 50 00 crc
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf raw f 5000 crc
+error no card
+[after 15 rounds]
+> hf raw b 5000 crc keep
+error no card
+[after 15 rounds]
+> hf raw b 5000 crc nosel
+no answer
+field off
+ok
+[after 15 rounds]
+> hf raw b 26 bits=7 crc
+error no CRC on a part byte, and at most 32 bytes with it
+> hf raw b A000 crc
+error hf raw: writes to the card: add ok
+> hf raw b A000 crc ok
+error no card
+[after 14 rounds]
+> hf raw b zz
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf raw b 0102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F20 crc
+error no card
+[after 15 rounds]
+> hf raw b 0102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F2021222324252627282930313233343536373839404142434445464748494A4B4C4D4E4F5051525354555657585960
+error hf raw <b|f> <hex> [crc] [bits=n] [keep] [nosel] [ok]
+> hf raw b 26 a b c d e f g
+error too many words
+> hf raw b 26 a b c d e f g h
+error too many words
+> simulate
+state idle
+card Needs a reader chip with card mode.
+carrier -
+polarity normal
+frames 0
+late 0
+seconds 0
+rate 0/s
+loop 0 ms
+chip no card mode
+unsent 0
+heard 0
+selects 0
+react 0 us
+logins 0
+wrong 0
+reads 0
+refused 0
+writes 0
+changed 0
+saved -
+slow 0 us
+ok
+> simulate x
+error simulate, simulate start [kHz] [inverted] or simulate stop
+> simulate start
+error Needs a reader chip with card mode.
+> simulate
+state idle
+card Needs a reader chip with card mode.
+carrier -
+polarity normal
+frames 0
+late 0
+seconds 0
+rate 0/s
+loop 0 ms
+chip no card mode
+unsent 0
+heard 0
+selects 0
+react 0 us
+logins 0
+wrong 0
+reads 0
+refused 0
+writes 0
+changed 0
+saved -
+slow 0 us
+ok
+> simulate stop
+ok
+> simulate start 125
+error Needs a reader chip with card mode.
+> simulate stop
+ok
+> simulate start 0
+error simulate start [kHz] [inverted]
+> simulate start 9999
+error Needs a reader chip with card mode.
+> simulate start 10000
+error simulate start [kHz] [inverted]
+> simulate start 01000
+error Needs a reader chip with card mode.
+> simulate start x
+error simulate start [kHz] [inverted]
+> simulate start 125 inverted
+error Needs a reader chip with card mode.
+> simulate stop
+ok
+> simulate start inverted
+error Needs a reader chip with card mode.
+> simulate stop
+ok
+> simulate start 125 126
+error simulate start [kHz] [inverted]
+> simulate stop x
+error simulate, simulate start [kHz] [inverted] or simulate stop
+> simulate a b c d
+error too many words
+> simulate a b c d e
+error too many words
+> simulate 012345678901234567890123456789012345678901234567890123456789
+error too many words
+> keys
+state idle
+ok
+> keys x
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys list
+files 0
+keys 0 of 4000
+bad lines 0
+duplicates 0
+limit none
+up to date
+ok
+> keys list x
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys memory
+memory on
+keys 0 of 1000
+up to date
+ok
+> keys memory x
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys forget
+error needs ok: it forgets
+> keys forget x
+error needs ok: it forgets
+> keys forget ok
+ok
+> keys stop
+ok
+> keys stop x
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys kind
+ok
+> keys kind x
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys stop
+ok
+> keys check
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys check 4 a
+ok
+> keys check 4 c
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys check 256 a
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys stop
+ok
+> keys try 4 a FFFFFFFFFFFF
+ok
+> keys stop
+ok
+> keys try 4 a FFFFFFFFFFF
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys try 4 B ffffffffffff
+ok
+> keys stop
+ok
+> keys any 4 a FFFFFFFFFFFFA0A1A2A3A4A5
+ok
+> keys stop
+ok
+> keys any 4 a FFFFFFFFFFF
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys any 4 a FFFFFFFFFFFFA0A1A2A3A4AZ
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys static
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys static 0 a 4 a
+ok
+> keys stop
+ok
+> keys nested 0 a 4 b
+ok
+> keys stop
+ok
+> keys nested 0 a 4
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys darkside 4 a
+ok
+> keys stop
+ok
+> keys darkside
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys maker
+ok
+> keys stop
+ok
+> keys maker x
+error keys [kind|check <block> <a|b>|try <block> <a|b> <key>|any <block> <a|b> <keys>|static|nested <block> <a|b> <block> <a|b>|darkside <block> <a|b>|maker|stop|memory|forget ok]
+> keys a b c d e f
+error too many words
+> keys a b c d e f g
+error too many words
+> capture
+state idle
+uid 00000000
+logins 0 of 8
+ok
+> capture x
+error capture, capture start or capture stop
+> capture start
+error Needs a reader chip with card mode.
+> capture stop
+ok
+> capture start x
+error too many words
+> capture a b c
+error too many words
+> wifi
+wait
+wait
+module none
+An X100 has none unless added: docs/UPGRADES.md, section 3.
+ok
+[after 3010 rounds]
+> wifi x
+error wifi [scan|join|info|leave|auto|raw|trace]
+> wifi trace
+0 look   new session
+0 reset   
+10 listen   
+3010 listen ! no WiFi module
+ok
+> wifi trace names
+0 look   new session
+0 reset   
+10 listen   
+3010 listen ! no WiFi module
+ok
+> wifi trace x
+error wifi trace [names]
+> wifi trace names x
+error wifi trace [names]
+> wifi info
+wait
+wait
+error no WiFi module
+[after 3010 rounds]
+> wifi raw
+error wifi raw [seconds] <AT command>
+> wifi raw 0 AT
+error 1 to 30 seconds
+> wifi raw 31 AT
+error 1 to 30 seconds
+> wifi join
+error wifi join <ssid> [password]
+> wifi join "my net" "pass word"
+wait
+wait
+error no WiFi module
+[after 3010 rounds]
+> wifi join "open
+error quotes do not match
+> wifi leave
+wait
+wait
+error no WiFi module
+[after 3010 rounds]
+> wifi auto
+error wifi auto on|off
+> wifi auto on
+wait
+wait
+error no WiFi module
+[after 3010 rounds]
+> wifi auto off
+wait
+wait
+error no WiFi module
+[after 3010 rounds]
+> wifi auto x
+error wifi auto on|off
+> wifi scan
+wait
+wait
+error no WiFi module
+[after 3010 rounds]
+> wifix
+error unknown command, try help
+> detect back
+ok
+> found
+state done
+pass found
+1 Mifare 1K 04A1B2C3 back
+ok
+> read ok
+ok
+> card
+state done
+type Mifare Classic 1K
+uid 04A1B2C3
+atqa 0400
+sak 08
+side back
+sectors 16 of 16 read
+keys 16 of 32 found
+key B readable 16
+changed no
+file none
+ok
+> card keys
+0 FFFFFFFFFFFF - FF0780
+1 FFFFFFFFFFFF - FF0780
+2 FFFFFFFFFFFF - FF0780
+3 FFFFFFFFFFFF - FF0780
+4 FFFFFFFFFFFF - FF0780
+5 FFFFFFFFFFFF - FF0780
+6 FFFFFFFFFFFF - FF0780
+7 FFFFFFFFFFFF - FF0780
+8 FFFFFFFFFFFF - FF0780
+9 FFFFFFFFFFFF - FF0780
+10 FFFFFFFFFFFF - FF0780
+11 FFFFFFFFFFFF - FF0780
+12 FFFFFFFFFFFF - FF0780
+13 FFFFFFFFFFFF - FF0780
+14 FFFFFFFFFFFF - FF0780
+15 FFFFFFFFFFFF - FF0780
+ok
+[after 2 rounds]
+> card data
+[3322 bytes, crc 79FA6F56]
+[after 8 rounds]
+> read 1
+ok
+> read back
+ok
+> read back ok
+ok
+> card
+state done
+type Mifare Classic 1K
+uid 04A1B2C3
+atqa 0400
+sak 08
+side back
+sectors 16 of 16 read
+keys 16 of 32 found
+key B readable 16
+changed no
+file none
+ok
+> found
+state done
+pass cancelled
+ok
+> keys kind
+ok
+> keys
+state running
+job kind
+uid 04A1B2C3
+ok
+> keys check 4 a
+error busy
+> keys
+state running
+job kind
+uid 04A1B2C3
+ok
+> keys try 4 a FFFFFFFFFFFF
+error busy
+> keys
+state running
+job kind
+uid 04A1B2C3
+ok
+> keys any 4 a A0A1A2A3A4A5FFFFFFFFFFFF
+error busy
+> keys
+state running
+job kind
+uid 04A1B2C3
+ok
+> keys stop
+ok
+> mf magic
+  UID 04 A1 B2 C3, SAK 08, ATQA 0004, back
+  40 43: no answer
+  20 23: no answer
+  80 00: no answer
+  Kind of blank not known
+ok
+[after 49 rounds]
+> nt magic
+error This is not an Ultralight or NTAG.
+[after 47 rounds]
+> hf raw b 26 bits=7
+card 04A1B2C3 atqa 0400 sak 08
+no answer
+field off
+ok
+[after 17 rounds]
+> hf raw b 26 bits=7 keep
+card 04A1B2C3 atqa 0400 sak 08
+no answer
+field on
+ok
+[after 18 rounds]
+> hf raw b 5000 crc nosel
+no answer
+field off
+ok
+[after 1 rounds]
+> mf block read b 4 a FFFFFFFFFFFF
+card 04A1B2C3 atqa 0400 sak 08
+data C5CCD3DAE1E8EFF6FD040B121920272E
+ok
+[after 18 rounds]
+> mf block read b 4 b FFFFFFFFFFFF
+error read refused
+[after 18 rounds]
+> mf gen1a read b 0
+error no answer to the Gen1a wake-up
+[after 18 rounds]
+> save
+1K 04A1B2C3.nfc
+ok
+[after 37 rounds]
+> cards
+1 1K 01020304.nfc 1K
+2 1K 04A1B2C3.nfc 1K
+3 x.nfc 1K
+ok
+[after 2 rounds]
+> write look
+ok
+> write
+state looking
+  Hold the blank to the unit.
+ok
+> write stop
+ok
+> erase look
+ok
+> erase
+state looking
+card lf
+  Looking at 125 kHz, on the back.
+ok
+> erase stop
+ok
+> phone
+page home
+Block 0 does not fit the UID.
+ok
+> phone card
+error Block 0 does not fit the UID.
+> phone
+page home
+Block 0 does not fit the UID.
+ok
+> write stop
+ok
+> open home
+ok
+> simulate start
+error Needs a reader chip with card mode.
+> detect lf
+ok
+> read lf ok
+ok
+> card
+state done
+type EM4100
+id 1234567890
+decimal 0878082192
+number 086,30864
+answers 125-125
+made_for 125
+periods 64
+changed no
+file none
+ok
+> simulate start
+ok
+> simulate
+state sending
+card em4100 1234567890
+carrier 125
+polarity normal
+frames 0
+late 0
+seconds 0
+rate 0/s
+loop 0 ms
+ok
+> simulate stop
+ok
+> lf
+edges 3046 lost 0
+512 us 911
+768 us 365
+1024 us 246
+ok
+[after 1079 rounds]
+> lf em 125
+khz 125
+id 1234567890
+periods 64
+frames 29
+misfit 0
+high 278 us, 278 to 278
+low 234 us, 234 to 234
+level 0
+ok
+[after 1085 rounds]
+> lf hid
+pb3 high
+bits none
+frames 0
+bad pairs 0
+short none
+long none
+ok
+[after 1084 rounds]
+> lf fdxb
+number none
+frames 0
+crc errors 0
+short none
+long none
+ok
+[after 1085 rounds]
+> lf read 0 0
+no answer
+ok
+[after 184 rounds]
+> lf em4305 info
+no answer, start gap 440 us
+ok
+[after 531 rounds]
+> lf hts none
+pb3 low, pb4 low, cold, none
+carrier: no edge
+ok
+[after 61 rounds]
+> write look
+ok
+> write
+state looking
+blank lf
+  Hold the blank to the back.
+ok
+> write stop
+ok
+> save
+EM4100 1234567890.rfid
+ok
+[after 15 rounds]
+> save replace
+EM4100 1234567890.rfid
+ok
+[after 14 rounds]
+> cards
+1 1K 01020304.nfc 1K
+2 1K 04A1B2C3.nfc 1K
+3 EM4100 1234567890.rfid EM4100
+4 x.nfc 1K
+ok
+[after 2 rounds]
+> ~lf
+> ~page
+home
+ok
+> ~texts
+  OPENKEY
+* Drive
+ok
+> ~key BACK
+ok
+> ~ write stop 
+ok
+> ~erase stop
+ok
+> ~keys stop
+ok
+> ~read stop
+ok
+> ~simulate stop
+ok
+> ~freq stop
+ok
+> ~write  stop  x
+> ~info
+edges 0 lost 0
+ok
+error write, write look [khz <n>], write as id82|t55, write go <uid>, write uid <uid|no>, write seal <uid> ok or write stop
+version 0.1.0
+built 2026-12-23 04:26 UTC
+board OpenKey-F401-v1
+chip 10016433 serial 000000000000000000000000
+reset power-on
+layout yes
+assets missing
+drive 6084 KB free
+state none attempts 0
+battery usb
+uptime 180 s
+screen on
+ok
+> page
+home
+ok
+> ~lf
+> ~shot
+> page
+[206130 bytes, crc D12D867B]
+> long
+error line too long
+> long info
+error line too long
+> info
+error not text
+> ÿþ
+error not text
+> page
+home
+ok
+> recovery x
+error too many words
+> recovery
+ok
+> reboot
+ok
+> off
+ok
+> hang x
+error too many words
+> hang
+ok
+> format ok
+ok
+> format ok
+error busy
+> info
+version 0.1.0
+built 2026-12-23 04:26 UTC
+board OpenKey-F401-v1
+chip 10016433 serial 000000000000000000000000
+reset power-on
+layout yes
+assets missing
+drive 6084 KB free
+state none attempts 0
+battery usb
+uptime 181 s
+screen on
+ok
+> cards
+ok
+[after 2 rounds]

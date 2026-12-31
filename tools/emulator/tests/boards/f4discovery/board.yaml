@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# STM32F407VG Discovery running the bundled demo firmware.
+#
+#   uv run stm32emu run tests/boards/f4discovery/board.yaml -v
+
+mcu: stm32f407vg
+
+regions:
+  - name: FLASH
+    load: demo.bin
+
+peripherals:
+  pins:
+    - pin: PD12
+      name: LED_GREEN
+    - pin: PD13
+      name: LED_ORANGE
+    - pin: PD14
+      name: LED_RED
+    - pin: PD15
+      name: LED_BLUE
+    - pin: PA0
+      name: USER_BUTTON
+      level: false
+
+devices:
+  usart_probe:
+    - peripheral: USART1

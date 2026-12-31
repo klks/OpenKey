@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+out/
+logs/
+*.png
+!**/readme-assets/*.png
+
+# Coverage output.
+.coverage
+.coverage.*
+htmlcov/
+
+# Machine snapshots, including the panel's Save button (panel.snap) and
+# whatever --snapshot was pointed at. Artefacts of a session, sometimes
+# megabytes, and meaningless against any board but the one that made them.
+*.snap
+*.drcov
+
+# Intermediate sources the firmware builders write next to their output. The
+# .bin and .elf beside them are committed, so the boards run without the
+# toolchain; these are just what produced them.
+_*_build/
+
+# Optional local GNU Arm Embedded Toolchain -- see CLAUDE.md
+compiler/
+
+# Shell artefacts.
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store

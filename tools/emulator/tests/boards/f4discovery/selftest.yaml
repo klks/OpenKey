@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# A test rig, not a real product: firmware that checks the emulator from the
+# inside. Built by tools/make_selftest_firmware.py, run by
+# tests/test_firmware.py::TestPeripheralSelfTest.
+#
+#   uv run stm32emu run tests/boards/f4discovery/selftest.yaml --no-window
+#
+# The firmware drives each peripheral through its real register interface,
+# compares against constants from the published standards, prints a line per
+# check over semihosting, and exits with the number of failures -- so the
+# pytest case is one run and one assertion on the exit status.
+#
+# The devices below are here so the SPI and I2C checks exchange bytes with
+# something real rather than poking registers into the void.
+
+mcu: stm32f407vg
+
+cpu:
+  symbols: selftest.elf
+
+regions:
+  - name: FLASH
+    load: selftest.bin
+
+devices:
+  # No `file:`, so this starts blank and lives only in memory -- the test
+  # writes and reads back, and nothing should persist between runs.
+  spi_flash:
+    - peripheral: SPI1
+      name: TESTFLASH
+      jedec_id: 0xEF4017        # Winbond W25Q64, checked by the firmware
+      size: 8M
+      # Declared so the firmware has to frame its transfers the way a driver
+      # does. Without a cs_pin the device is the bus's sole fallback and is
+      # never deselected, so a command sequence can never be ended -- which
+      # also means the GPIO-callback path that drives chip select goes
+      # untested. The firmware programs a page and reads it back, and that
+      # only works if the deselect between the two lands.
+      cs_pin: PA4
+
+  # The firmware transmits a known line; tests/test_firmware.py asserts on it
+  # from outside, which is evidence independent of the firmware's own report.
+  usart_probe:
+    - peripheral: USART1
+
+  i2c_eeprom:
+    - peripheral: I2C1
+      name: TESTEEPROM
+      address: 0x50
+      size: 0x2000
+      addr_bytes: 2

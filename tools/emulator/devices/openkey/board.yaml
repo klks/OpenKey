@@ -1,0 +1,130 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# OpenKey board. Wiring from the board specification; (?) marks what it does not settle.
+# Load firmware from a board that `extends:` this one, see README.md.
+
+mcu: stm32f401re            # 512 KB flash, 96 KB RAM; 8 MHz crystal on PH0/PH1, no 32 kHz
+
+cpu:
+  svd: ../../svd/STM32F401.svd
+  hclk: 84000000            # PLL from the 8 MHz crystal; the engine takes this, not the crystal
+
+peripherals:
+  power:
+    standby_is_off: true    # no power latch: "off" is Standby, PA0 (WKUP) wakes
+  adc:
+    - peripheral: ADC1
+      channels:
+        12: 2389            # PC2 battery: 3.9 V cell behind 2:1 (?) at VDDA 3.343 V
+        17: 1482            # VREFINT, as measured
+        # 11: PC1 LF antenna level, value not specified
+
+  # Inputs have no `level:`, so scripts and the panel can still drive them.
+  pins:
+    - {pin: PA0, name: POWER}          # red button and WKUP, pull-down, high = pressed
+    - {pin: PA1, name: BACKLIGHT}      # also TIM5_CH2
+    - {pin: PA2, name: RD2_CS}
+    - {pin: PA3, name: RD2_RST}        # low = powered down
+    - {pin: PA4, name: PA4_UNKNOWN}    # (?) driven high while running
+    - {pin: PA9, name: USB_SENSE}      # high = VBUS present
+    - {pin: PA10, name: LF_EDGE}       # 125 kHz edge capture
+    - {pin: PA14, name: WIFI_RST}      # shared with SWCLK, low = module in reset
+    - {pin: PA15, name: LF_TUNE0}
+    - {pin: PB0, name: LCD_DC}
+    - {pin: PB1, name: FLASH_CS}
+    - {pin: PB2, name: RD1_RST}        # low = powered down; BOOT1 pin
+    - {pin: PB3, name: LF_GATE}
+    - {pin: PB5, name: LF_DATA}
+    - {pin: PB8, name: LF_CARRIER}     # TIM4_CH3
+    - {pin: PB9, name: LCD_POWER}
+    - {pin: PB10, name: RD1_CS}
+    - {pin: PB12, name: LED}           # high = on, not confirmed on a unit
+    - {pin: PC0, name: BUZZER}
+    - {pin: PC4, name: LCD_CS}
+    - {pin: PC5, name: LCD_RST}        # low = reset
+    - {pin: PC6, name: PC6_UNKNOWN}    # (?)
+    - {pin: PC8, name: PC8_UNKNOWN}    # from U8: high while a 125 kHz field is there, needs the pull-up
+    - {pin: PC10, name: LF_TUNE1}
+    - {pin: PC11, name: LF_TUNE2}
+    - {pin: PC12, name: LF_TUNE3}
+    - {pin: PD2, name: LF_TUNE4}
+
+framebuffers:
+  - name: LCD
+    width: 240
+    height: 320
+    mode: rgb565
+    window: false
+    image: screen.png
+
+devices:
+  spi_flash:
+    - name: flash
+      peripheral: SPI1
+      cs_pin: PB1
+      jedec_id: 0xEF4017     # as read from one unit; other chips are fitted too (?)
+      size: 8M
+
+  display:                   # ST7789
+    - name: panel
+      peripheral: SPI1
+      cs_pin: PC4
+      dc_pin: PB0
+      framebuffer: LCD
+      replies:
+        - cmd: 0x04          # one dummy byte, then the ID
+          data: [0x00, 0x42, 0xA9, 0x00]
+      read_dummy_bytes: 4    # 2E: dummy byte + one garbage pixel, taken as 3 bytes (?)
+
+  mfrc522:                   # stands in for the FM17580 or FM17550 of the board
+    - name: reader1
+      peripheral: SPI2
+      cs_pin: PB10
+      reset_pin: PB2
+      uid: "04a1b2c3"        # made-up test card, starts outside the field
+      card_present: false
+    - name: reader2
+      peripheral: SPI2
+      cs_pin: PA2
+      reset_pin: PA3
+      uid: "04d4e5f6"
+      card_present: false
+
+  lf125:
+    - name: lf
+      pin: PB5
+      present: false         # no tag
+
+  buzzer:
+    - name: buzzer
+      pin: PC0
+
+  usart_probe:
+    - peripheral: USART1     # WiFi/BLE module, 115200; the module itself is not modelled
+
+  keypad:
+    - name: keypad
+      lines: [PC3, PC13, PC14, PC15]
+      # Key ids are pygame keycodes of a suggested PC key (the panel does not bind them).
+      # drive = line pulled low, sense = line that follows.
+      keys:
+        - {key: 0x4000004F, name: RIGHT, ground: PC13}                  # Right
+        - {key: 100, name: DETECT, drive: PC13, sense: PC3}             # D
+        - {key: 99, name: C, drive: PC13, sense: PC14}                  # C
+        - {key: 114, name: READ, drive: PC13, sense: PC15}              # R
+        - {key: 109, name: SIMULATE, drive: PC14, sense: PC3}           # M
+        - {key: 0x40000052, name: UP, drive: PC14, sense: PC13}         # Up
+        - {key: 119, name: WRITE, drive: PC14, sense: PC15}             # W
+        - {key: 111, name: OTHER, drive: PC15, sense: PC3}              # O
+        - {key: 13, name: OK, drive: PC15, sense: PC13}                 # Return
+        - {key: 0x40000051, name: DOWN, drive: PC15, sense: PC14}       # Down
+        - {key: 0x40000050, name: LEFT, drive: PC3, sense: PC13}        # Left
+        - {key: 8, name: BACK, drive: PC3, sense: PC14}                 # Backspace
+        - {key: 101, name: EDIT, drive: PC3, sense: PC15}               # E
+      # A grid for the panel, not the arrangement on the case. PA0 is the red button.
+      layout:
+        - [PA0]
+        - [null, 0x40000052, null]
+        - [0x40000050, 13, 0x4000004F]
+        - [8, 0x40000051, 101]
+        - [114, 119, 109]
+        - [100, 99, 111]

@@ -1,0 +1,11 @@
+# Pinned upstream: keep byte-exact
+third-party/** -text
+
+# Copied tool, mixed line endings: keep byte-exact
+tools/emulator/** -text
+
+# Proxmark3's key solvers: keep byte-exact
+tools/solvers/** -text
+
+# The serial port's answers, CR LF inside: keep byte-exact
+tests/app/core/golden.txt -text

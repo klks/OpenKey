@@ -1,0 +1,15 @@
+/build/
+/scratchpad/
+*.o
+*.d
+*.su
+__pycache__/
+*.pyc
+Thumbs.db
+/.vscode/
+/.venv/
+/docs/log/
+/tools/openkey/solvers/*
+!/tools/openkey/solvers/README.md
+/tools/tags/*
+!/tools/tags/README.md

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# A USB device rig: firmware that brings up OTG_FS and enumerates, driven by
+# the host model in stm32emu/peripherals/usb.py.
+#
+#   uv run stm32emu run tests/boards/f4discovery/usbdev.yaml --no-window
+#
+# Built by tools/make_usb_firmware.py, exercised by tests/test_usb.py. Unlike
+# every other board here this one is not a real product and not a stand-in for
+# one -- none of the other test images drives OTG_FS, which is why the device
+# side had to be written to have something to test against. The tool's
+# docstring explains what that does and does not prove.
+
+mcu: stm32f407vg
+
+cpu:
+  symbols: usbdev.elf
+
+regions:
+  - name: FLASH
+    load: usbdev.bin

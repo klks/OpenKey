@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# A firmware with a prompt on USART1, so the panel's serial console has
+# something to talk to. Built by tools/make_shell_firmware.py, run by
+# tests/test_firmware.py::TestSerialShell and tests/test_gui.py.
+#
+#   uv run stm32emu run tests/boards/bluepill/shell.yaml --gui
+#
+# Click the console panel, then type. `help` lists what it understands.
+#
+# HEADLESS, THIS BOARD LOOKS HUNG, and that is correct rather than a fault:
+# the firmware blocks in `while (!(SR & RXNE))` waiting for you. Give it
+# something to say by uncommenting the `input:` line below, or drive it from
+# Python with `target.peripheral("USART1").push_rx(byte)`.
+
+mcu: stm32f103c8
+
+cpu:
+  symbols: shell.elf
+  # 8 MHz HSI, matching selftest_f1.yaml. The BRR constant in the firmware is
+  # computed for this clock, so changing it here makes the firmware's baud
+  # rate a lie -- harmless to the emulator, which does not model timing on
+  # the wire, but misleading to anyone reading the two together.
+  hclk: 8000000
+
+regions:
+  - name: FLASH
+    load: shell.bin
+
+devices:
+  # The endpoint: prints each line the firmware sends at -v, and logs the
+  # whole stream if you point it at a file.
+  usart_probe:
+    - peripheral: USART1
+      # input: "help\radd 2 40\rquit\r"
+
+  # A passive listener beside it, which is what `target.spy("USART1")`
+  # returns. Both can be attached at once precisely because a spy never
+  # answers the bus -- see devices/bus_spy.py. The GUI attaches one of these
+  # per USART by itself, so `--gui` needs nothing declared here.
+  bus_spy:
+    - peripheral: USART1
+      name: shell tap
+
+peripherals:
+  pins:
+    - pin: PA9
+      name: USART1_TX
+    - pin: PA10
+      name: USART1_RX
+    # The `led` command drives this. Active low: `led on` pulls PC13 to
+    # ground, so a passing assertion reads `target.pin("PC13") is False`.
+    - pin: PC13
+      name: LED

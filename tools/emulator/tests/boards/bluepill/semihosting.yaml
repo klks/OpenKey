@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Blue Pill running a hosted-newlib firmware whose stdio goes over semihosting.
+#
+# Built by tools/make_semihosting_demo.py with `--specs=rdimon.specs -lrdimon`,
+# so printf, malloc and exit() all reach the emulator through `BKPT 0xAB`
+# rather than through any peripheral. There is no USART configured here at all
+# -- that is the point of semihosting, and the reason this board is worth
+# keeping: it exercises the calls newlib actually makes, in newlib's order,
+# rather than the ones a hand-written test snippet guesses at.
+#
+#   uv run stm32emu run tests/boards/bluepill/semihosting.yaml --no-window
+#
+# The firmware calls exit(0), so the run ends with "firmware called exit()"
+# and the process exit status is the firmware's.
+
+mcu: stm32f103c8
+
+cpu:
+  symbols: semihosting.elf        # names addresses in faults and stack dumps
+
+regions:
+  - name: FLASH
+    load: semihosting.bin

@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The F1 half of the peripheral self-test: a rig, not a real product.
+# Built by tools/make_f1_selftest_firmware.py, run by
+# tests/test_firmware.py::TestF1PeripheralSelfTest.
+#
+#   uv run stm32emu run tests/boards/bluepill/selftest_f1.yaml --no-window
+#
+# The F4 image (tests/boards/f4discovery/selftest.yaml) covers the peripherals only
+# the bigger parts have. This one covers the places the families diverge --
+# GPIO's CRL/CRH, AFIO instead of SYSCFG for the EXTI mux, the ADC's
+# calibration sequence, DMA channels rather than streams, and the flash
+# controller's completely different CR bit numbering.
+
+mcu: stm32f103c8
+
+cpu:
+  symbols: selftest_f1.elf
+  # A real F103 running off HSI, and the reason this is stated rather than
+  # left at the 72 MHz default: the RTC check waits for a virtual second to
+  # elapse, and a second costs `hclk` instructions. At 8 MHz that is 8
+  # million, which the test budget can afford.
+  hclk: 8000000
+
+regions:
+  - name: FLASH
+    load: selftest_f1.bin
+
+peripherals:
+  adc:
+    # One ADC serving several nets, which is the normal arrangement on these
+    # boards -- the firmware checks that the channels answer independently.
+    - peripheral: ADC1
+      channels:
+        12: 2547
+        11: 400
+      default: 0x800
+
+  pins:
+    - pin: PB0
+      name: TESTINPUT
+      level: true
+
+devices:
+  # Two bytes waiting on USART1's receive side, for the firmware's narrow-store
+  # check: it transmits with STRH (CMSIS's uint16_t DR) and then expects to
+  # read exactly these back. The merge-by-read bug ate one per transmit.
+  usart_probe:
+    - peripheral: USART1
+      input: [0x41, 0x42]     # "AB" -- a quoted string would be parsed as hex

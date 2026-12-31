@@ -1,0 +1,184 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# MCU database: maps a part number to its core, memory map and SVD file so a
+# board config only has to say `mcu: stm32f103c8`.
+#
+# Sizes accept K/M suffixes. `regions` are generated from flash/ram/ccm unless
+# a part overrides them. Anything here can be overridden per-board in the
+# board YAML.
+
+defaults:
+  f1:
+    core: cortex-m3
+    fpu: false
+    # F1 has no CCM. Flash is aliased at 0 when BOOT0=0.
+    flash_base: 0x08000000
+    ram_base: 0x20000000
+    system_memory_base: 0x1FFFF000
+    system_memory_size: 2K
+    gpio: f1
+    rcc: f1
+    dma: f1
+    has_afio: true
+    # AHB prescaler default, only used to seed the reported clock rate.
+    default_hclk: 72000000
+
+  f4:
+    core: cortex-m4
+    fpu: true
+    flash_base: 0x08000000
+    ram_base: 0x20000000
+    ccm_base: 0x10000000
+    backup_sram_base: 0x40024000
+    backup_sram_size: 4K
+    system_memory_base: 0x1FFF0000
+    system_memory_size: 30K
+    gpio: f4
+    rcc: f4
+    dma: f4
+    has_afio: false
+    default_hclk: 168000000
+
+devices:
+  # ---------------- STM32F1 ----------------
+  stm32f100rb:
+    family: f1
+    svd: STM32F100xx
+    flash: 128K
+    ram: 8K
+    default_hclk: 24000000
+
+  stm32f101rb:
+    family: f1
+    svd: STM32F101xx
+    flash: 128K
+    ram: 16K
+    default_hclk: 36000000
+
+  stm32f103c8:            # "Blue Pill"
+    family: f1
+    svd: STM32F103xx
+    flash: 64K
+    ram: 20K
+
+  stm32f103cb:            # "Black Pill" (F1)
+    family: f1
+    svd: STM32F103xx
+    flash: 128K
+    ram: 20K
+
+  stm32f103rb:            # Nucleo-F103RB
+    family: f1
+    svd: STM32F103xx
+    flash: 128K
+    ram: 20K
+
+  stm32f103re:
+    family: f1
+    svd: STM32F103xx
+    flash: 512K
+    ram: 64K
+
+  stm32f103ze:            # has FSMC
+    family: f1
+    svd: STM32F103xx
+    flash: 512K
+    ram: 64K
+    has_fsmc: true
+
+  stm32f105rc:
+    family: f1
+    svd: STM32F105xx
+    flash: 256K
+    ram: 64K
+
+  stm32f107vc:
+    family: f1
+    svd: STM32F107xx
+    flash: 256K
+    ram: 64K
+
+  # ---------------- STM32F4 ----------------
+  stm32f401cc:            # LQFP48, 256K/64K
+    family: f4
+    svd: STM32F401
+    flash: 256K
+    ram: 64K
+    ccm: 0
+    default_hclk: 84000000
+    idcode: 0x10000423
+
+  stm32f401rc:            # LQFP64: ports A,B,C + PD2 + PH0/1.
+    family: f4
+    svd: STM32F401
+    flash: 256K
+    ram: 64K
+    ccm: 0
+    default_hclk: 84000000
+    idcode: 0x10000423
+
+  stm32f401rd:            # LQFP64, 384K/96K
+    family: f4
+    svd: STM32F401
+    flash: 384K
+    ram: 96K
+    ccm: 0
+    default_hclk: 84000000
+    idcode: 0x10000433
+
+  stm32f401re:            # Nucleo-F401RE
+    family: f4
+    svd: STM32F401
+    flash: 512K
+    ram: 96K
+    ccm: 0
+    default_hclk: 84000000
+    idcode: 0x10016433
+
+  stm32f405rg:
+    family: f4
+    svd: STM32F405
+    flash: 1M
+    ram: 128K
+    ccm: 64K
+
+  stm32f407vg:            # STM32F4-Discovery
+    family: f4
+    svd: STM32F407
+    flash: 1M
+    ram: 128K
+    ccm: 64K
+    has_fsmc: true
+
+  stm32f407zg:
+    family: f4
+    svd: STM32F407
+    flash: 1M
+    ram: 128K
+    ccm: 64K
+    has_fsmc: true
+
+  stm32f411ce:            # "Black Pill" (F4)
+    family: f4
+    svd: STM32F411
+    flash: 512K
+    ram: 128K
+    ccm: 0
+    default_hclk: 100000000
+
+  stm32f429zi:            # Nucleo-F429ZI / F429-Discovery
+    family: f4
+    svd: STM32F429
+    flash: 2M
+    ram: 192K
+    ccm: 64K
+    has_fsmc: true
+    default_hclk: 180000000
+
+  stm32f446re:
+    family: f4
+    svd: STM32F446
+    flash: 512K
+    ram: 128K
+    ccm: 0
+    default_hclk: 180000000

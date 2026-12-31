@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# STM32F103C8 "Blue Pill" running the bundled demo firmware.
+#
+#   uv run stm32emu run tests/boards/bluepill/board.yaml -v
+#
+# Everything except `load:` comes from the MCU database, so a minimal board
+# file is just `mcu:` plus a firmware image.
+
+mcu: stm32f103c8
+
+regions:
+  - name: FLASH
+    load: demo.bin
+
+peripherals:
+  pins:
+    - pin: PC13
+      name: LED
+    - pin: PA9
+      name: USART1_TX
+    # The demo has no button, but this is how you pin an input level:
+    - pin: PB0
+      name: BUTTON
+      level: true
+
+devices:
+  usart_probe:
+    - peripheral: USART1
+
+  # A serial flash on SPI1, as found on many F103 boards. Uncomment and point
+  # `file:` at a dump to explore firmware that reads assets from it.
+  # spi_flash:
+  #   - peripheral: SPI1
+  #     jedec_id: 0xef4015     # W25Q16
+  #     size: 0x200000
+  #     file: ext-flash.bin
+
+  # Settings EEPROM on I2C1.
+  # i2c_eeprom:
+  #   - peripheral: I2C1
+  #     address: 0x50
+  #     size: 0x2000
+  #     addr_bytes: 2

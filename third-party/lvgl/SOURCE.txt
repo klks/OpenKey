@@ -1,0 +1,4 @@
+LVGL v9.6.1
+commit a57f5f6880774798fed780267f0c7f7ed28e4973
+https://github.com/lvgl/lvgl
+src/, include/, root headers and licence only; no demos, docs or tests. Do not edit.
